@@ -159,7 +159,8 @@ async function hidratarImagens(lista) {
 }
 
 function normalizeShopeeProduct(node) {
-  const preco = Number(node.price || node.priceMin || 0);
+  // priceMin é o preço atual que o cliente paga; price pode ser o valor riscado (antes do desconto)
+  const preco = Number(node.priceMin || node.price || 0);
   const comissaoShopee = toComissaoPct(node.shopeeCommissionRate);
   const comissaoVendedor = toComissaoPct(node.sellerCommissionRate);
   const comissaoTotal = toComissaoPct(node.commissionRate) || Math.round((comissaoShopee + comissaoVendedor) * 100) / 100;
